@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryEntity } from './MarketEntryEntity.js';
+import type { Iso3166SweSchemeEntry } from './Iso3166SweSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MarketEntryStore {
+export namespace Iso3166SweReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'factCount'
     | 'governanceStatus'
-    | 'isContractValid'
-    | 'iso3166Code'
-    | 'lastTxAt'
-    | 'storeId'
-    | 'storeName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly storedEntities: MarketEntryEntity.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166SweSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,45 +64,45 @@ export namespace MarketEntryStore {
     /**
      *   property status: active
      *
-     *   display name: 'FactCount'
-     */
-    readonly factCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsContractValid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isContractValid: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Code'
+     *   display name: 'ReceiptId'
      */
-    readonly iso3166Code: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LastTxAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastTxAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StoreId'
+     *   display name: 'RootCid'
      */
-    readonly storeId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StoreName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly storeName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace MarketEntryStore {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MarketEntryStore, MarketEntryStore.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166SweReceipt, Iso3166SweReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryStore.Props = keyof MarketEntryStore.Props,
-  > = $Osdk.Instance<MarketEntryStore, OPTIONS, K>;
+    K extends keyof Iso3166SweReceipt.Props = keyof Iso3166SweReceipt.Props,
+  > = $Osdk.Instance<Iso3166SweReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryStore.Props = keyof MarketEntryStore.Props,
+    K extends keyof Iso3166SweReceipt.Props = keyof Iso3166SweReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MarketEntryStore extends $ObjectTypeDefinition {
+export interface Iso3166SweReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MarketEntryStore';
-  primaryKeyApiName: 'storeId';
+  apiName: 'Iso3166SweReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MarketEntryStore.ObjectSet;
-    props: MarketEntryStore.Props;
-    linksType: MarketEntryStore.Links;
-    strictProps: MarketEntryStore.StrictProps;
-    requiredProps: 'storeId';
-    apiName: 'MarketEntryStore';
-    description: 'The persistent DataScript-backed store (src/marketentry/store.cljk) holding market-entry facts, transactions, and derived state.';
-    displayName: 'Market-Entry Store';
+    objectSet: Iso3166SweReceipt.ObjectSet;
+    props: Iso3166SweReceipt.Props;
+    linksType: Iso3166SweReceipt.Links;
+    strictProps: Iso3166SweReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166SweReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-SWE.';
+    displayName: 'ISO3166-SWE Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface MarketEntryStore extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      storedEntities: $ObjectMetadata.Link<MarketEntryEntity, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166SweSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'storeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,45 +199,45 @@ export interface MarketEntryStore extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FactCount'
-       */
-      factCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsContractValid'
+       *   display name: 'OntologyVerificationState'
        */
-      isContractValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Code'
+       *   display name: 'ReceiptId'
        */
-      iso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastTxAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastTxAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StoreId'
+       *   display name: 'RootCid'
        */
-      storeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StoreName'
+       *   display name: 'SchemeEntryId'
        */
-      storeName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface MarketEntryStore extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MarketEntryStore';
+    rid: 'ri.Iso3166SweReceipt';
     status: 'ACTIVE';
-    titleProperty: 'storeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MarketEntryStore = {
+export const Iso3166SweReceipt = {
   type: 'object',
-  apiName: 'MarketEntryStore',
+  apiName: 'Iso3166SweReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'storeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MarketEntryStore',
+    rid: 'ri.Iso3166SweReceipt',
   },
-} satisfies MarketEntryStore & { internalDoNotUseMetadata: { rid: string } } as MarketEntryStore;
+} satisfies Iso3166SweReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166SweReceipt;
